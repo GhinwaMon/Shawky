@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine?</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: linear-gradient(135deg, #ffe3ec, #fff7db);
+      padding: 18px;
+    }
+    .card {
+      width: min(520px, 96vw);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { margin: 8px 0 18px; color: #333; }
+    .btnrow { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    button {
+      border: 0; padding: 13px 18px; border-radius: 999px;
+      font-weight: 800; font-size: 16px; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+      transition: transform .08s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .yes { background: #ff3d77; color: white; }
+    .no  { background: #222; color: white; }
+    .msg { margin-top: 14px; font-size: 16px; min-height: 24px; }
+    .storm {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💌</h1>
+    <p>Choose wisely… 😌</p>
+
+    <div class="btnrow">
+      <button class="yes" id="yesBtn">Yes</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+
+    <div class="storm" id="yesStorm" aria-live="polite"></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const msg = document.getElementById("msg");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const yesStorm = document.getElementById("yesStorm");
+
+    const noChain = [
+      { btn: "Are you sure?", msg: "Hmm… think again 😏" },
+      { btn: "You are mistaken", msg: "Nope, that can’t be right 😌" },
+      { btn: "Haha I know you’re joking", msg: "Exactly. I knew it 😄" },
+      { btn: "Ok ok…", msg: "Let’s make this easier…" }
+    ];
+
+    let noStep = 0;
+
+    function showFinal() {
+      msg.textContent = "Aha I knew it! 💖";
+      document.querySelectorAll("button").forEach(b => b.disabled = true);
+    }
+
+    function spawnYesStorm(count = 24) {
+      yesStorm.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("button");
+        b.className = "yes";
+        b.textContent = "Yes";
+        b.addEventListener("click", showFinal);
+        yesStorm.appendChild(b);
+      }
+      msg.textContent = "Pick one 😇";
+    }
+
+    yesBtn.addEventListener("click", showFinal);
+
+    noBtn.addEventListener("click", () => {
+      if (noStep < noChain.length) {
+        const step = noChain[noStep];
+        noBtn.textContent = step.btn;
+        msg.textContent = step.msg;
+        noStep++;
+        return;
+      }
+      noBtn.style.display = "none";
+      spawnYesStorm(24);
+    });
+  </script>
+</body>
+</html>
